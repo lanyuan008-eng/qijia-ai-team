@@ -16,8 +16,12 @@
 - [x] Muse（Sunny）已接 GitHub
 - [ ] Codex：Chen 在 Codex 里登录 Pro 账号，绑定 codex-workspace
 - [ ] WorkBuddy：Chen 在 WorkBuddy 里登录，签到领积分，执行模型选便宜模型，绑定 workbuddy-workspace
-- [ ] 网站源码：填入 qijiastone.com 的网站代码仓库地址
+- [x] 网站源码：已确认 — https://github.com/lanyuan008-eng/qijiastone-website
+  - Muse 已验证可以读取该仓库（2026-12-02）。
+  - 结构：site/ 是英文主站源码（Netlify 部署源，纯静态 HTML/CSS/JS + 图片）；cn-build/ 由 cn_transform.py 从 site/ 生成，勿手改；seo_build.py 生成 FAQ、结构化数据、llms.txt、robots.txt；deploy_prod.py 是 Netlify 增量部署；verify.py 是站点校验。
+  - 两个域名：qijiastone.com（海外 Netlify，英文，WhatsApp）和 qijiastone.cn（国内阿里云 ECS，中文，微信 + ICP 闽ICP备2026044801号-1）。
+  - 注意：图片总量约 600MB，克隆要完整拉取；服务器 IP、SSH 凭据不在仓库里。
 - [ ] Search Console：接好，记下收录基线
 
 ## 说明
-本仓库现在没有 qijiastone.com 的网站代码。WorkBuddy 要改线上网站，必须先有网站代码仓库的地址和权限，否则只能做计划、检查和文档类任务。
+网站代码在 qijiastone-website，不在 qijia-ai-team。WorkBuddy 要改线上网站，必须在 qijiastone-website 里开分支 + PR，不要直接改 qijia-ai-team 里的计划文件来冒充网站改动。
