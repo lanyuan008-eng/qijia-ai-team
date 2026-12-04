@@ -5,7 +5,7 @@
 ## 我绑定的
 - 仓库：lanyuan008-eng/qijia-ai-team
 - 本文件夹：muse-workspace
-- Codex 绑定 codex-workspace，WorkBuddy 绑定 workbuddy-workspace。
+- Gemini CLI 绑定 gemini-workspace，WorkBuddy 绑定 workbuddy-workspace。
 
 ## 我要做的
 1. 读 PLAN，按验收标准把任务拆成小任务，交给 WorkBuddy。
