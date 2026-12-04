@@ -1,7 +1,7 @@
 # 任务模板 — 复制一份，改成你的任务名
 
 任务 Issue：<!-- 链接 -->
-负责人：Gemini CLI（规划/终审）/ WorkBuddy（执行）/ Muse（监工）/ Chen（验收）
+负责人：Antigravity（规划/终审）/ WorkBuddy（执行）/ Muse（监工）/ Chen（验收）
 状态：待规划 / 规划中 / 执行中 / 一审中 / 二审中 / 待验收 / 已完成 / 已打回
 
 ## 目标
@@ -20,14 +20,14 @@
 <!-- 仓库里的文件，或 qijiastone.com 的页面 URL -->
 
 ## 时间 / 额度上限
-<!-- Gemini CLI 只做规划+终审；执行用便宜模型 -->
+<!-- Antigravity 只做规划+终审；执行用便宜模型 -->
 
 ## 交接记录
-<!-- Gemini CLI 规划提交时间 / 链接 -->
+<!-- Antigravity 规划提交时间 / 链接 -->
 <!-- Muse 派活时间 -->
 <!-- WorkBuddy PR 链接 -->
 <!-- Muse 一审结果 -->
-<!-- Gemini CLI 二审结果 -->
+<!-- Antigravity 二审结果 -->
 <!-- Chen 验收决定 -->
 
 ## 未解决问题
