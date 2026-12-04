@@ -1,17 +1,19 @@
-# 三 Agent 工作流 — Codex / WorkBuddy / Muse
+# 三 Agent 工作流 — Gemini CLI / WorkBuddy / Muse
 
 来源：抖音【旗哥AI超级个体】2026-11-28 视频“让AI控制AI”，4分15秒。
 https://www.douyin.com/video/7713185071917714751
 
+2026-12-04 变更：视频里用 Codex 做规划 + 终审，Chen 决定改成 Gemini CLI。Codex 不再用于本流程，不需要 ChatGPT Plus/Pro。分工不变，只是规划/终审这个角色换了工具。
+
 原则：人是总指挥，GitHub 是唯一交接中枢。
-Codex 只做规划 + 终审，WorkBuddy 只做执行，Muse 只做监工 + 一审。
+Gemini CLI 只做规划 + 终审，WorkBuddy 只做执行，Muse 只做监工 + 一审。
 任何一步都不要让一个 AI 自己审自己。
 
 ## 分工
 
 | 角色 | 只做什么 | 不做什么 |
 |---|---|---|
-| Codex（项目经理） | 写任务大纲 PLAN、写验收标准、终审 PR 的 diff 和证据 | 不做执行、不直接改网站、不合并 |
+| Gemini CLI（项目经理） | 写任务大纲 PLAN、写验收标准、终审 PR 的 diff 和证据 | 不做执行、不直接改网站、不合并 |
 | WorkBuddy（执行） | 按 PLAN 在分支上做改动、开 PR、写验证记录 | 不直接推 main、不部署、不花钱 |
 | Muse（监工） | 读 PLAN、给 WorkBuddy 下指令、任务进行中每 10 分钟巡检一次、做第一轮交叉审查、向 Chen 汇报进度和 blocker | 不合并、不部署、不替 WorkBuddy 做执行 |
 | Chen（总指挥） | 下指令、做验收、决定是否合并 / 上线 | — |
@@ -20,11 +22,11 @@ Codex 只做规划 + 终审，WorkBuddy 只做执行，Muse 只做监工 + 一�
 
 ```
 Chen 下指令
-  → Codex 出 PLAN（PLAN.md / tasks/<任务>-plan.md，提交到 GitHub）
+  → Gemini CLI 出 PLAN（PLAN.md / tasks/<任务>-plan.md，提交到 GitHub）
   → Muse 读 PLAN，给 WorkBuddy 派活
   → WorkBuddy 在分支上执行，开 PR
   → Muse 一审（每 10 分钟巡检，见下）
-  → Codex 二审（对抗式交叉审查）
+  → Gemini CLI 二审（对抗式交叉审查）
   → Chen 验收，决定合并 / 上线
   → 不合格 → 打回 WorkBuddy，重新走一轮
 ```
@@ -37,16 +39,20 @@ Issue #1 的网站优化执行先暂停，等配置完成后再开始。
 - [x] GitHub 仓库已建：lanyuan008-eng/qijia-ai-team
 - [x] AGENTS.md / PLAN.md 已有，Issue #1 已分配（PR #2 已合并）
 - [x] Muse（Sunny）已接 GitHub，可以读 Issue/PR、开分支和 PR
-- [ ] Codex：Chen 在 Codex 里登录 Pro 账号，绑定 codex-workspace 文件夹到本仓库
-- [ ] WorkBuddy：Chen 在 WorkBuddy 里登录，签到领积分，执行模型选便宜模型（视频里用 DeepSeek V4.1 Flash），绑定 workbuddy-workspace 文件夹到本仓库
-- [ ] 网站源码：填入 qijiastone.com 的网站代码仓库地址（本仓库现在没有网站代码，见下）
+- [ ] Gemini CLI：Chen 在本地装 Gemini CLI，用 Google 账号登录（Login with Google），绑定 gemini-workspace 文件夹到本仓库。免费额度：每分钟 60 次请求、每天 1,000 次，Gemini 2.5 Pro，100 万 token 上下文（以 Google 当时文档为准）
+- [ ] WorkBuddy：Chen 在 WorkBuddy 里登录，签到领积分，执行模型选便宜模型（视频里用 DeepSeek V4.1 Flash），绑定 workbuddy-workspace 文件夹到本仓库；再按 WorkBuddy 连接器步骤接 GitHub，GitHub App 里至少选上 qijia-ai-team 和 qijiastone-website
+- [x] 网站源码：已确认 — https://github.com/lanyuan008-eng/qijiastone-website
 - [ ] Search Console：接好，记下收录基线（Issue #1 需要，没有基线不开始排名复盘）
 
-注意：Muse 无法替 Chen 创建 Codex / WorkBuddy 账号，也无法替 Chen 登录。这三项必须 Chen 在各自工具里手动完成，完成后在 tasks/STATUS.md 里打勾。
+注意：Muse 无法替 Chen 创建 Gemini / WorkBuddy 账号，也无法替 Chen 登录。这两项必须 Chen 在各自工具里手动完成，完成后在 tasks/STATUS.md 里打勾。
 
-## 步骤 1 — Codex 规划
+Gemini CLI 和 Codex 的区别，事先说清楚：
+- Codex 有云端任务和 GitHub 集成，Gemini CLI 没有。Gemini CLI 只在本地文件夹里工作，GitHub 的拉取、提交、推分支、开 PR 要靠本地 git 命令完成。
+- 所以 Gemini CLI 的规划和终审结果，必须写进 GitHub 文件（PLAN.md / tasks/<任务>-plan.md / 审查记录）再提交，Muse 才能在 GitHub 上读到并监督。不要只留在本地聊天记录里。
 
-1. Codex 只读 Issue + 相关文件，写任务大纲。
+## 步骤 1 — Gemini CLI 规划
+
+1. Gemini CLI 只读 Issue + 相关文件，写任务大纲。
 2. 输出必须包括：目标、非目标、验收标准、负责人、相关文件、时间 / 额度上限。
 3. 写到 tasks/<任务>-plan.md，提交到 GitHub，通知 Muse。
 4. 规划不写实现细节的每一行代码，只写“做什么、做到什么算过、怎么验证”。
@@ -61,7 +67,7 @@ Issue #1 的网站优化执行先暂停，等配置完成后再开始。
 
 1. 从 main 拉一个新分支，分支名：`work/<任务>-<简短描述>`。
 2. 一次只做一个已分配的小任务，做完就开 PR，PR 里写：改了什么、怎么验证的、验收标准哪几条过了。
-3. 执行模型优先用便宜模型；Codex 的额度只留给规划和终审。
+3. 执行模型优先用便宜模型；Gemini CLI 的免费额度只留给规划和终审。
 4. WorkBuddy 可并行多个窗口，但同一任务不要两个人 / 两个窗口同时改同一文件。
 5. 不直接推 main，不部署，不花钱，不联系第三方。
 
@@ -70,7 +76,7 @@ Issue #1 的网站优化执行先暂停，等配置完成后再开始。
 因为 AI 幻觉都很大，自己审自己会放水，所以必须交叉审：
 
 - 一审（Muse）：对照 PLAN 的验收标准逐条核对，检查证据是否真实、范围有没有超、文件里有没有凭证 / 客户数据 / 编造的数据。
-- 二审（Codex）：看 diff + 证据，做对抗式审查，重点看逻辑、边界和回滚办法。
+- 二审（Gemini CLI）：看 diff + 证据，做对抗式审查，重点看逻辑、边界和回滚办法。
 - 合格 → 交给 Chen；不合格 → 打回 WorkBuddy，写清楚哪条验收没过、要补什么证据。
 
 ## 步骤 5 — 人验收上线
@@ -78,11 +84,11 @@ Issue #1 的网站优化执行先暂停，等配置完成后再开始。
 只有 Chen 能决定合并 / 上线。合并后，任务只有在验收标准全部有证据时才能关闭。
 记录未解决的问题和后续工作到 Issue 里，不要靠“感觉完成了”关任务。
 
-## 额度省钱规则（视频里的痛点）
+## 额度省钱规则
 
-- Codex Pro 一天能烧掉一周的量，所以 Codex 只做规划 + 终审，不做执行。
+- Gemini CLI 免费额度（Login with Google）：每分钟 60 次、每天 1,000 次请求。规划 + 终审的用量很小，一般够用；撞上限就等恢复，不要自己切到付费 API Key。
 - 执行用便宜模型，任务指令写准，只给相关文件，不塞无关背景。
-- 不要用重置卡去补 5 小时额度（Plus 场景），等窗口恢复；只有周额度也打满、且确实有卡时才考虑。
+- 不要为了赶进度去买额度或开付费订阅，先向 Chen 汇报，由 Chen 决定。
 
 ## 禁止事项
 

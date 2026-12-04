@@ -13,9 +13,10 @@
   - Rule going forward: distinguish "exists but quality needs optimization" from "missing/unverified". Do not assert a technical item is missing only because text extraction did not show it.
   - Duplicate FAQ ranking impact is to-be-assessed, not asserted as necessarily diluting weight.
 - This repository is collaboration scaffolding only (README, AGENTS.md, PLAN.md). It does not contain qijiastone.com website source code.
+- 2026-12-04: planner/reviewer changed from Codex to Gemini CLI at Chen's instruction. Codex is no longer used in this workflow; no ChatGPT Plus/Pro subscription is needed for planning/review. See WORKFLOW.md and gemini-workspace/README.md.
 
 ## Roles (per AGENTS.md)
-- Codex: scope requests, write acceptance checks, review changes, report results. Planning + final review only, to save quota.
+- Gemini CLI: scope requests, write acceptance checks, review changes, report results. Planning + final review only, to save quota.
 - WorkBuddy: implement assigned tasks on a branch and open a pull request. Do not push directly to `main`.
 - Muse: monitor task status and provide a first-pass review when GitHub access is available and authorized. Do not merge or deploy.
 - Human (Chen): final acceptance, merge and release decisions. Only Chen decides whether to deploy/publish.
@@ -42,7 +43,7 @@ Improve qijiastone.com's visibility in Google search and AI search (ChatGPT, Per
 - [ ] No ranking claim is recorded as completed unless GSC/AI-check evidence supports it.
 
 ### Owner
-- Planner/reviewer: Codex
+- Planner/reviewer: Gemini CLI
 - Executor: WorkBuddy (when assigned; needs website source access for live-site fixes)
 - Monitor/first-pass review: Muse
 - Approver: Chen
@@ -52,7 +53,8 @@ Improve qijiastone.com's visibility in Google search and AI search (ChatGPT, Per
 - This repo: tasks/issue-1-plan.md (detailed checklist)
 
 ### Time / usage limit
-- Codex use is limited to planning + final review. Execution work goes to WorkBuddy / cheaper models where possible.
+- Gemini CLI use is limited to planning + final review. Execution work goes to WorkBuddy / cheaper models where possible.
+- Gemini CLI free tier (Login with Google): 60 model requests per minute, 1,000 per day, Gemini 2.5 Pro with 1M-token context, per Google's docs at setup time. If the free quota is hit repeatedly, stop and report to Chen instead of switching to a paid API key on your own.
 - Stop and report if the task, acceptance criteria, or required access is unclear.
 
 ## Execution
@@ -60,7 +62,7 @@ Improve qijiastone.com's visibility in Google search and AI search (ChatGPT, Per
 2. Phase 1 — Technical quality check (P1, raw HTML only): H1, title/meta/canonical, JSON-LD, hreflang, sitemap/robots, alt text.
 3. Phase 2 — Content fixes (P1/P2): FAQ deduplication decision, material pages (only 4 of 20 have detail pages), internal links to /materials/*, naming consistency (G636, G682, Bala White), finishes 7 vs 16.
 4. Phase 3 — Monitoring: GSC baseline, weekly ranking/AI-mention notes, monthly review. Record evidence, not promises.
-5. Codex reviews the diff and evidence; Muse gives a first-pass review; Chen approves any merge or release.
+5. Gemini CLI reviews the diff and evidence; Muse gives a first-pass review; Chen approves any merge or release.
 
 ## Completion
 Close the task only after every acceptance check above has evidence. Record unresolved issues and follow-up work in the issue. Do not close on a ranking promise.

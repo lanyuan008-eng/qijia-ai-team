@@ -2,7 +2,7 @@
 Public workspace for Qijia AI agent collaboration and task tracking.
 
 ## Workflow
-Three-agent flow — Codex plans + final review, WorkBuddy executes, Muse monitors + first-pass review, GitHub is the handoff hub. Human (Chen) decides merge / release.
+Three-agent flow — Gemini CLI plans + final review, WorkBuddy executes, Muse monitors + first-pass review, GitHub is the handoff hub. Human (Chen) decides merge / release.
 
 Read: [WORKFLOW.md](WORKFLOW.md)
 
