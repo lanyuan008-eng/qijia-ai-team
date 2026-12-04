@@ -1,16 +1,16 @@
-# 当前状态 — 配置中，Issue #1 暂停执行
+# 当前状态 — 配置完成，Issue #1 待开始 Phase 0
 
 更新时间：2026-12-04
-状态：CONFIGURING — 先配好流程，再开始任务。
+状态：CONFIGURED — 流程已配好，等 Chen 说“开始 Issue #1 Phase 0”再开始任务。
 
 ## Issue #1
 - Issue：https://github.com/lanyuan008-eng/qijia-ai-team/issues/1
 - 标题：优化 qijiastone.com 谷歌搜索与 AI 搜索排名
-- 状态：PAUSED — 配置完成前，不开始网站优化执行。
-- 已完成：Phase 1 只读审计（聊天里），PLAN.md 已合并（PR #2）；流程 PR #3 已合并（4e20962f）；PR #4 已合并（5b508dd2，Codex -> Gemini CLI）。
+- 状态：READY — 配置已完成，待 Chen 确认开始 Phase 0（P0 公司确认）；在此之前不开始网站优化执行。
+- 已完成：Phase 1 只读审计（聊天里），PLAN.md 已合并（PR #2）；流程 PR #3 已合并（4e20962f）；PR #4 已合并（5b508dd2，Codex -> Gemini CLI）；PR #5 已合并（08d2b980，Gemini CLI -> Antigravity）；PR #6 已合并（a0a7553f，Antigravity 和 WorkBuddy 已验证）。
 - 2026-12-04 变更：规划/终审从 Codex 改成 Gemini CLI（PR #4），同一天再从 Gemini CLI 改成 Antigravity（Chen 决定）。原因：Gemini CLI 个人免费接入已于 2026-06-18 停止，个人账号的免费路在 Antigravity。PR #4 里的 Gemini CLI 免费额度已过时，不要再按它装。
-- 2026-12-04 验证：Antigravity 和 WorkBuddy 已在 Chen 的 Mac 上绑好并验证（见配置清单），只剩 Search Console。
-- 下一步：Chen 完成 WORKFLOW.md “步骤 0” 的手动配置清单，然后在聊天里说“开始 Issue #1 Phase 0”，再开始 P0 公司确认。
+- 2026-12-04 验证：Antigravity、WorkBuddy、Search Console 全部已验证（见配置清单），网站 ZIP 也已解压。配置清单已全部完成。
+- 下一步：Chen 在聊天里说“开始 Issue #1 Phase 0”，再开始 P0 公司确认；收录基线等 1-2 天数据出来后由 Sunny 按 prep pack 第 1 部分填写。
 
 ## 配置清单（抄自 WORKFLOW.md 步骤 0）
 - [x] GitHub 仓库已建：lanyuan008-eng/qijia-ai-team
@@ -27,9 +27,10 @@
   - 结构：site/ 是英文主站源码（Netlify 部署源，纯静态 HTML/CSS/JS + 图片）；cn-build/ 由 cn_transform.py 从 site/ 生成，勿手改；seo_build.py 生成 FAQ、结构化数据、llms.txt、robots.txt；deploy_prod.py 是 Netlify 增量部署；verify.py 是站点校验。
   - 两个域名：qijiastone.com（海外 Netlify，英文，WhatsApp）和 qijiastone.cn（国内阿里云 ECS，中文，微信 + ICP 闽ICP备2026044801号-1）。
   - 注意：图片总量约 600MB，克隆要完整拉取；服务器 IP、SSH 凭据不在仓库里。
-  - 2026-12-04 备注：网站 ZIP（1.25GB）已下载到 Mac 的 Downloads，但新 ZIP 还没解开，本地 qijiastone-website-main 文件夹仍是 12-02 的旧解压；规划/执行可直接读 GitHub 上的 qijiastone-website，不被本地解压挡住。
-- [ ] Search Console：接好，记下收录基线
-  - 待 Chen 做：用 Google 账号验证 qijiastone.com 所有权，提交 https://qijiastone.com/sitemap.xml，1-2 天后按 prep pack 第 1 部分记下 36 个 sitemap URL 的收录基线
+  - 2026-12-04 备注：网站 ZIP（1.25GB）已下载到 Mac 的 Downloads，Chen 于 20:08 确认已解压完成（文件夹时间戳是 GitHub 压缩包的条目时间，不是解压时间，不能用来判断是否解压）。
+- [x] Search Console：已验证 2026-12-04 — qijiastone.com 所有权验证通过，sitemap 已提交 https://qijiastone.com/sitemap.xml
+  - 验证过程：阿里云 DNS 里原有一条旧的 google-site-verification TXT，Search Console 20:26 验证失败（找不到它要的令牌）；Chen 提供了 Search Console 当前的令牌，20:29 在阿里云更新了 TXT 记录，公开 DNS 随即返回新旧两条 TXT，20:30 验证通过。
+  - 待办（1-2 天后）：等 Search Console 出数据，Chen 发已收录数 / 截图，Sunny 按 prep pack 第 1 部分记下 36 个 sitemap URL 的收录基线。
 
 ## 说明
 网站代码在 qijiastone-website，不在 qijia-ai-team。WorkBuddy 要改线上网站，必须在 qijiastone-website 里开分支 + PR，不要直接改 qijia-ai-team 里的计划文件来冒充网站改动。
